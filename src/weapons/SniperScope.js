@@ -15,6 +15,8 @@ export class SniperScope {
         this.maxBreathTime = 3.0; // 3 seconds max steady breath
 
         this.swayOffset = { x: 0, y: 0 };
+        this.measuredRangeM = 184;
+        this.windageMils = 0.0;
 
         this.resize();
         window.addEventListener('resize', () => this.resize());
