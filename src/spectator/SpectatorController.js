@@ -27,6 +27,8 @@ export class SpectatorController {
         this.freecamYaw = 0;
         this.freecamSpeed = 18; // units per second
         this.turboMultiplier = 2.5;
+        this.arenaBounds = 110;
+        this.killcamTimer = 0;
 
         this.keys = {
             forward: false,
