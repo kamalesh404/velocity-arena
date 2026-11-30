@@ -532,6 +532,36 @@ export class SoundEngine {
         this.heartbeatInterval = setInterval(triggerBeat, 850);
     }
 
+    /**
+     * Synthesize crisp supersonic bullet crack when shots pass near listener
+     */
+    playSupersonicCrack(pos = null) {
+        this.resume();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const outputNode = pos ? this.createPanner(pos) : this.sfxGain;
+
+        const noiseBuf = this.createNoiseBuffer(0.045);
+        if (!noiseBuf) return;
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = noiseBuf;
+
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(1900, now);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.42, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+        src.connect(hp);
+        hp.connect(gain);
+        gain.connect(outputNode);
+        src.start(now);
+        src.stop(now + 0.045);
+    }
+
     stopHeartbeat() {
         if (this.heartbeatInterval) {
             clearInterval(this.heartbeatInterval);
