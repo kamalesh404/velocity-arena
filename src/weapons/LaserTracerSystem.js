@@ -91,10 +91,18 @@ export class LaserTracerSystem {
                 tracer.material.opacity = 0;
                 this.activeTracers.splice(i, 1);
             } else {
-                // Smooth exponential fade-out
-                const alpha = Math.max(0, tracer.life / tracer.maxLife);
-                tracer.material.opacity = alpha;
+                // Smooth quadratic fade-out for crisp energy beam dissipation
+                const ratio = Math.max(0, tracer.life / tracer.maxLife);
+                tracer.material.opacity = ratio * ratio;
             }
         }
+    }
+
+    getPoolStats() {
+        return {
+            capacity: this.maxPoolSize,
+            active: this.activeTracers.length,
+            utilization: Number((this.activeTracers.length / Math.max(1, this.maxPoolSize)).toFixed(2))
+        };
     }
 }
